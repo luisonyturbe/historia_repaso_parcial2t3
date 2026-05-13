@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Federalismo, Centralismo y la Constitución de 1824</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f5ead6;
+    --dark-ink: #1a1208;
+    --red: #8b1a1a;
+    --gold: #c89b3c;
+    --green: #2d5a27;
+    --sepia: #7a5c2e;
+    --light-parchment: #fdf6e8;
+    --border: #c89b3c44;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark-ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--dark-ink);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(160deg, #0d0a05 0%, #1a1208 40%, #2c1f0e 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, #c89b3c18 0%, transparent 70%);
+  }
+  .hero-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 8px;
+    font-size: 14px;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 8vw, 88px);
+    line-height: 1.0;
+    color: var(--parchment);
+    text-shadow: 0 4px 40px #c89b3c44;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-title span { color: var(--gold); font-style: italic; }
+  .hero-vs {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(20px, 4vw, 48px);
+    color: var(--red);
+    letter-spacing: 6px;
+    margin: 8px 0;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-year {
+    display: inline-block;
+    margin-top: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 15vw, 160px);
+    color: transparent;
+    -webkit-text-stroke: 2px var(--gold);
+    opacity: 0.25;
+    line-height: 1;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .hero-tagline {
+    margin-top: 20px;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(14px, 2vw, 18px);
+    color: #c89b3c99;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .hero-divider {
+    margin: 40px auto 0;
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .section {
+    background: var(--light-parchment);
+    border-radius: 4px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px #00000044, inset 0 1px 0 #ffffff33;
+    animation: fadeUp 0.6s ease both;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 32px;
+    background: var(--dark-ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 700;
+    color: var(--parchment);
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-body { padding: 28px 32px; }
+
+  .intro-text {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #3a2c14;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--parchment);
+    border-radius: 3px;
+    padding: 20px;
+    border-left: 4px solid var(--gold);
+  }
+  .card.red { border-left-color: var(--red); }
+  .card.green { border-left-color: var(--green); }
+  .card-label {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: var(--sepia);
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark-ink);
+    margin-bottom: 10px;
+  }
+  .card ul { padding-left: 18px; }
+  .card li { font-size: 15px; line-height: 1.6; color: #3a2c14; margin-bottom: 6px; }
+  .card p { font-size: 15px; line-height: 1.65; color: #3a2c14; }
+
+  .highlight {
+    background: var(--dark-ink);
+    color: var(--parchment);
+    border-radius: 3px;
+    padding: 20px 24px;
+    margin-top: 20px;
+    border: 1px solid var(--gold);
+  }
+  .highlight strong { color: var(--gold); }
+  .highlight p { font-size: 15px; line-height: 1.65; }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--red));
+  }
+  .timeline-item { position: relative; margin-bottom: 22px; }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -24px; top: 5px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--dark-ink);
+  }
+  .timeline-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--red);
+    letter-spacing: 2px;
+  }
+  .timeline-event { font-size: 15px; line-height: 1.6; color: #3a2c14; }
+  .timeline-event strong { color: var(--dark-ink); }
+
+  .alert {
+    background: #8b1a1a15;
+    border: 1px solid var(--red);
+    border-radius: 3px;
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+  .alert-title {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 13px;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .alert p { font-size: 14px; line-height: 1.6; color: #5a2020; }
+
+  footer {
+    background: var(--dark-ink);
+    text-align: center;
+    padding: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.2s; }
+  .section:nth-child(3) { animation-delay: 0.3s; }
+  .section:nth-child(4) { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-subtitle">Guía de Estudio · Historia de México</div>
+  <div class="hero-title">Federalismo<br><span>vs.</span><br>Centralismo</div>
+  <div class="hero-vs">La Constitución de</div>
+  <div class="hero-year">1824</div>
+  <div class="hero-tagline">"Un país libre e independiente… pero con grandes retos y diferencias de opinión."</div>
+  <div class="hero-divider"></div>
+</div>
+
+<div class="page">
+
+  <!-- 1. LOS TRES PODERES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">El Engranaje del Gobierno: <em>Los Tres Poderes</em></div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="intro-text">Para evitar que un solo hombre se convirtiera en dictador o nuevo emperador, la Constitución de 1824 dividió el poder en tres partes que se vigilaban mutuamente.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">🏛️ Poder Ejecutivo</div>
+          <div class="card-title">El Presidente</div>
+          <p>Encabezado por el <strong>Presidente y Vicepresidente</strong>. Periodos de <strong>4 años</strong>. El gobierno federal se financiaba con impuestos de aduanas y contribuciones de los estados.</p>
+        </div>
+        <div class="card green">
+          <div class="card-label">📜 Poder Legislativo</div>
+          <div class="card-title">Las Leyes</div>
+          <p>Dividido en <strong>Cámara de Diputados</strong> (representa ciudadanos) y el <strong>Senado</strong> (representa estados). Son los únicos intérpretes de la Constitución.</p>
+        </div>
+        <div class="card red">
+          <div class="card-label">⚖️ Poder Judicial</div>
+          <div class="card-title">La Justicia</div>
+          <p>Formado por la <strong>Suprema Corte de Justicia</strong> y tribunales. Juzgaba conflictos y vigilaba que las leyes se cumplieran.</p>
+        </div>
+      </div>
+      <div class="alert">
+        <div class="alert-title">⚠️ El Defecto Fatal: Presidente vs. Vicepresidente</div>
+        <p>La ley dictaba que el <strong>1er lugar</strong> en elecciones sería Presidente y el <strong>2do lugar</strong> sería Vicepresidente. Resultado: dos enemigos políticos con ideas totalmente opuestas eran obligados a gobernar juntos — causando traiciones, parálisis política y golpes de estado constantes.</p>
+      </div>
+      <div class="alert">
+        <div class="alert-title">📌 Dato Curioso: El Consejo de Gobierno</div>
+        <p>Cuando los diputados se iban a descansar, un grupo pequeño dirigido por el <strong>Vicepresidente</strong> quedaba a cargo — dándole muchísimo poder a la sombra del presidente.</p>
+      </div>
+      <div class="highlight">
+        <strong>👤 Personas Clave:</strong>
+        <p><strong>Guadalupe Victoria</strong> — 1er presidente de México (1824–1829), el único en terminar su mandato en esta era. <strong>Nicolás Bravo</strong> — Vicepresidente que se rebeló y se levantó en armas contra Victoria.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. FUEROS Y RELIGIÓN -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">La Balanza Desequilibrada: <em>Fueros y Religión</em></div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="intro-text">La Constitución eliminó el sistema de castas y declaró libertades como la de imprenta… pero su concepto de "igualdad" estaba muy incompleto. Para ganar el apoyo de las clases poderosas, conservó privilegios del pasado colonial.</p>
+      <div class="grid-2">
+        <div class="card red">
+          <div class="card-label">⛪ Sin Libertad Religiosa</div>
+          <div class="card-title">Religión Única</div>
+          <p>La <strong>Iglesia Católica</strong> fue declarada la única religión permitida en todo el país. No se toleraban otras religiones. Esto reflejaba el enorme poder político que la Iglesia seguía teniendo.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">⚔️ Los Fueros</div>
+          <div class="card-title">Privilegios Especiales</div>
+          <p>La <strong>Iglesia</strong> y el <strong>Ejército</strong> conservaron sus propios tribunales y leyes. Si un militar o cura cometía un delito, <strong>no podía ser juzgado como ciudadano común</strong> — solo por sus propios superiores.</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>🔑 Punto Clave:</strong>
+        <p>Los fueros crearon dos tipos de justicia en México: una para la gente común y otra para los militares y el clero. Esto hacía imposible la igualdad real y agrietó los cimientos de la nueva República desde adentro.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. GRIETAS SOCIALES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">Las Grietas Sociales: <em>Un País que no Sabía Leer su Ley</em></div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="intro-text">El diseño más brillante no sirve si está construido sobre terreno inestable. La Constitución fue escrita por y para una élite ilustrada, ignorando por completo la realidad de la inmensa mayoría del país.</p>
+      <div class="grid-3">
+        <div class="card red">
+          <div class="card-label">📚 Problema 1</div>
+          <div class="card-title">Analfabetismo Masivo</div>
+          <p>La educación era muy limitada. La mayoría de la población <strong>no podía leer</strong> los nuevos derechos que supuestamente los protegían.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">🗣️ Problema 2</div>
+          <div class="card-title">Lenguas Indígenas Ignoradas</div>
+          <p>Existían múltiples lenguas indígenas en el país, pero el gobierno <strong>nunca tradujo las leyes</strong>. Millones de personas quedaron completamente excluidas.</p>
+        </div>
+        <div class="card red">
+          <div class="card-label">💰 Problema 3</div>
+          <div class="card-title">Desigualdad Extrema</div>
+          <p>Sin conocer sus derechos, las clases bajas solo recibieron <strong>obligaciones e impuestos</strong>, perpetuando la explotación que venía desde la colonia.</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <strong>💡 Para reflexionar:</strong>
+        <p>Si el gobierno aprueba una ley que te beneficia, pero la publica en un idioma que no hablas y nadie te la explica… ¿realmente tienes ese derecho?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. COLAPSO DEL PRIMER DISEÑO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title">El Colapso: <em>El Fin del Primer Diseño</em></div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="intro-text">Una constitución perfecta no puede gobernar a una sociedad profundamente imperfecta y dividida. Los tres problemas centrales hicieron colapsar este primer intento republicano.</p>
+      <div class="grid-3" style="margin-bottom:24px">
+        <div class="card red">
+          <div class="card-label">🏚️ Falla Social</div>
+          <div class="card-title">Exclusión</div>
+          <p>Exclusión total de la población indígena y pobreza extrema generalizada en todo el país.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">⛪ Falla Ideológica</div>
+          <div class="card-title">Privilegios Intocables</div>
+          <p>Los fueros militares y religiosos eran intocables e incompatibles con la igualdad que prometía la Constitución.</p>
+        </div>
+        <div class="card red">
+          <div class="card-label">🗳️ Falla Política</div>
+          <div class="card-title">Rivalidad Letal</div>
+          <p>Los choques entre presidencia y vicepresidencia generaron golpes de estado, traiciones y rebeliones sin fin.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1824</div>
+          <div class="timeline-event"><strong>Se promulga la Constitución.</strong> México se convierte en la República Federal de los <strong>Estados Unidos Mexicanos</strong>. Este nombre viene de esta Constitución.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1824–1829</div>
+          <div class="timeline-event"><strong>Guadalupe Victoria</strong> termina su mandato como primer presidente. Es el único en lograrlo en toda esta era.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Constante</div>
+          <div class="timeline-event">El vicepresidente <strong>Nicolás Bravo</strong> se levanta en armas. Las rebeliones, traiciones y golpes de estado se vuelven la norma.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1835</div>
+          <div class="timeline-event"><strong>Colapso final.</strong> La Constitución de 1824 es sustituida tras interminables rebeliones y conflictos.</div>
+        </div>
+      </div>
+
+      <div class="highlight" style="margin-top:24px">
+        <strong>🌟 Su Legado — Lo que sobrevivió hasta hoy:</strong>
+        <p>Aunque fracasó, el experimento de 1824 nos dejó el <strong>nombre oficial del país</strong> (Estados Unidos Mexicanos) y la base de los <strong>tres poderes</strong> — Ejecutivo, Legislativo y Judicial — que siguen rigiendo México hasta el día de hoy.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Historia de México · Constitución de 1824 · Guía de Estudio</footer>
+</body>
+</html>
